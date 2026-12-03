@@ -1,0 +1,4 @@
+comparison,first_model,second_model,n_subjects,first_correct_second_incorrect,first_incorrect_second_correct,exact_mcnemar_two_sided_p
+eeg vs eeg_eog_emg,eeg,eeg_eog_emg,84,0,0,1.0
+eeg_eog_emg vs eeg_eog_emg_ecg,eeg_eog_emg,eeg_eog_emg_ecg,84,0,3,0.25
+eeg vs eeg_eog_emg_ecg,eeg,eeg_eog_emg_ecg,84,0,3,0.25

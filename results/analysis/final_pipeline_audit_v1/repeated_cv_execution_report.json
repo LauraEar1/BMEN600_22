@@ -1,0 +1,24 @@
+{
+  "analysis": "repeated_cross_validation",
+  "participant_count": 84,
+  "seeds": [
+    42,
+    123,
+    2026,
+    314,
+    2718
+  ],
+  "folds": 5,
+  "random_forest_seed": 42,
+  "n_estimators": 500,
+  "class_weight": "balanced_subsample",
+  "feature_matrix": "C:\\Users\\laura\\BMEN600_22\\results\\features\\physiology_primary_84_v2_corrected_finite_v1.csv.gz",
+  "runtime_seconds": 578.1890161037445,
+  "software": {
+    "python": "3.13.2",
+    "numpy": "2.3.1",
+    "scipy": "1.16.0",
+    "pandas": "2.3.1",
+    "scikit_learn": "1.7.0"
+  }
+}

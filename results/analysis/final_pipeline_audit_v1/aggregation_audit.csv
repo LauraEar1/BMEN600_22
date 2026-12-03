@@ -1,0 +1,13 @@
+record_id,modality,channel,feature,statistic,column,original_value,corrected_value,total_window_observations,finite_window_count,finite_window_fraction,missing_to_finite,finite_to_missing
+nfle12,ecg,ECG1-ECG2,rr_sdnn_ms,median,ecg__ECG1_ECG2__rr_sdnn_ms_median,,94.26174930851712,1067,1066,0.9990627928772259,True,False
+nfle12,ecg,ECG1-ECG2,rr_sdnn_ms,iqr,ecg__ECG1_ECG2__rr_sdnn_ms_iqr,,11.597935061454166,1067,1066,0.9990627928772259,True,False
+nfle25,ecg,ECG2,heart_rate_bpm,median,ecg__ECG2__heart_rate_bpm_median,,144.9056603773585,1044,1042,0.9980842911877394,True,False
+nfle25,ecg,ECG2,heart_rate_bpm,iqr,ecg__ECG2__heart_rate_bpm_iqr,,22.73772204806687,1044,1042,0.9980842911877394,True,False
+nfle25,ecg,ECG2,rr_sdnn_ms,median,ecg__ECG2__rr_sdnn_ms_median,,158.9175651349271,1044,1040,0.9961685823754789,True,False
+nfle25,ecg,ECG2,rr_sdnn_ms,iqr,ecg__ECG2__rr_sdnn_ms_iqr,,70.23449146052705,1044,1040,0.9961685823754789,True,False
+nfle36,ecg,ECG1-ECG2,rr_sdnn_ms,median,ecg__ECG1_ECG2__rr_sdnn_ms_median,,146.0473564879313,1108,1107,0.9990974729241877,True,False
+nfle36,ecg,ECG1-ECG2,rr_sdnn_ms,iqr,ecg__ECG1_ECG2__rr_sdnn_ms_iqr,,45.870040809431686,1108,1107,0.9990974729241877,True,False
+rbd12,ecg,ECG1-ECG2,heart_rate_bpm,median,ecg__ECG1_ECG2__heart_rate_bpm_median,,120.70726915520628,1073,1072,0.9990680335507922,True,False
+rbd12,ecg,ECG1-ECG2,heart_rate_bpm,iqr,ecg__ECG1_ECG2__heart_rate_bpm_iqr,,16.309996434090095,1073,1072,0.9990680335507922,True,False
+rbd12,ecg,ECG1-ECG2,rr_sdnn_ms,median,ecg__ECG1_ECG2__rr_sdnn_ms_median,,117.8113446082614,1073,1071,0.9981360671015843,True,False
+rbd12,ecg,ECG1-ECG2,rr_sdnn_ms,iqr,ecg__ECG1_ECG2__rr_sdnn_ms_iqr,,18.78065876865807,1073,1071,0.9981360671015843,True,False

@@ -14,12 +14,22 @@ venv/
 data/raw/*
 !data/raw/.gitkeep
 data/raw/_capsleep_tmp/
+*.edf
+*.edf.gz
+*.bdf
 data/annotations/*
 !data/annotations/.gitkeep
 
 # Generated datasets, checkpoints, QC, and model results
 results/*
 !results/.gitkeep
+
+# Local configuration, model caches, and secrets
+.env
+.env.*
+*.pkl
+*.joblib
+*.tmp
 
 # Editors and OS
 .vscode/

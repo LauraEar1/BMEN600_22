@@ -9,7 +9,13 @@ import mne
 import numpy as np
 
 from .config import Settings
-from .features import channel_features, feature_schema, filter_signal, summarize_windows
+from .features import (
+    channel_features,
+    feature_schema,
+    filter_signal,
+    summarize_windows,
+    summarize_windows_with_audit,
+)
 
 
 @dataclass(frozen=True)
@@ -326,6 +332,11 @@ def extract_recording(
             for window_row in channel_window_rows:
                 window_row["qc_channel_excluded"] = bool(exclusions)
             window_rows.extend(channel_window_rows)
+            aggregation_audit = (
+                summarize_windows_with_audit(window_features)[1]
+                if window_features
+                else {}
+            )
             if exclusions:
                 qc_excluded.append(channel.name)
             else:
@@ -350,6 +361,7 @@ def extract_recording(
                 "usable_window_count": len(window_features) if not exclusions else 0,
                 "excluded": bool(exclusions),
                 "exclusion_reasons": "|".join(exclusions),
+                "aggregation_audit": aggregation_audit,
             })
         finally:
             raw.close()

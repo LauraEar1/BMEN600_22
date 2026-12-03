@@ -1,0 +1,4 @@
+model,prediction_count,matching_predictions,disagreeing_predictions,prediction_agreement_fraction
+eeg,84,84,0,1.0
+eeg_eog_emg,84,84,0,1.0
+eeg_eog_emg_ecg,84,84,0,1.0

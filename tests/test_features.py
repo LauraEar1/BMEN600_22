@@ -6,6 +6,7 @@ from capsleep.features import (
     feature_schema,
     filter_signal,
     summarize_windows,
+    summarize_windows_with_audit,
 )
 
 
@@ -63,6 +64,36 @@ def test_recording_summary_uses_window_median_and_iqr():
     summary = summarize_windows([{"rms": 2.0}, {"rms": 4.0}, {"rms": 8.0}])
     assert summary["rms_median"] == 4.0
     assert summary["rms_iqr"] == 3.0
+
+
+def test_recording_summary_ignores_nan_window_observations():
+    summary = summarize_windows([
+        {"heart_rate_bpm": np.nan},
+        {"heart_rate_bpm": 60.0},
+        {"heart_rate_bpm": 72.0},
+    ])
+    assert summary["heart_rate_bpm_median"] == 66.0
+    assert summary["heart_rate_bpm_iqr"] == 6.0
+
+
+def test_recording_summary_handles_no_finite_observations():
+    summary = summarize_windows([
+        {"rr_sdnn_ms": np.nan},
+        {"rr_sdnn_ms": np.inf},
+    ])
+    assert np.isnan(summary["rr_sdnn_ms_median"])
+    assert np.isnan(summary["rr_sdnn_ms_iqr"])
+
+
+def test_recording_summary_reports_valid_window_audit():
+    _, audit = summarize_windows_with_audit([
+        {"heart_rate_bpm": np.nan},
+        {"heart_rate_bpm": 60.0},
+        {"heart_rate_bpm": 72.0},
+    ])
+    assert audit["heart_rate_bpm"]["total_valid_window_count"] == 3
+    assert audit["heart_rate_bpm"]["finite_window_count"] == 2
+    assert audit["heart_rate_bpm"]["finite_window_fraction"] == pytest.approx(2 / 3)
 
 
 def test_time_domain_features_are_comparable_across_native_sampling_rates():

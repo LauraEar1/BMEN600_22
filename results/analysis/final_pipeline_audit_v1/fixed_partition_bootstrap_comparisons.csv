@@ -1,0 +1,4 @@
+comparison,balanced_accuracy_difference,macro_f1_difference,ba_ci_low,ba_ci_high,f1_ci_low,f1_ci_high,bootstrap_repetitions,bootstrap_seed,method,limitation
+eeg vs eeg_eog_emg,0.0,0.0,0.0,0.0,0.0,0.0,10000,42,paired subject bootstrap stratified within true diagnostic class,fixed out-of-fold predictions; retraining uncertainty excluded
+eeg_eog_emg vs eeg_eog_emg_ecg,0.07083333333333341,0.06039809863339274,0.0,0.14583333333333337,0.0,0.13643108153569294,10000,43,paired subject bootstrap stratified within true diagnostic class,fixed out-of-fold predictions; retraining uncertainty excluded
+eeg vs eeg_eog_emg_ecg,0.07083333333333341,0.06039809863339274,0.0,0.14583333333333337,0.0,0.13750997344077365,10000,44,paired subject bootstrap stratified within true diagnostic class,fixed out-of-fold predictions; retraining uncertainty excluded

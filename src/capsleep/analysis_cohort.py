@@ -276,9 +276,18 @@ def validate_analysis_cohort(
                 if not values:
                     continue
                 array = np.asarray(values, dtype=float)
+                finite = array[np.isfinite(array)]
                 aggregate_values = {
-                    "median": float(np.median(array)),
-                    "iqr": float(np.percentile(array, 75) - np.percentile(array, 25)),
+                    "median": (
+                        float(np.median(finite))
+                        if finite.size
+                        else float("nan")
+                    ),
+                    "iqr": (
+                        float(np.percentile(finite, 75) - np.percentile(finite, 25))
+                        if finite.size
+                        else float("nan")
+                    ),
                 }
                 for statistic, value in aggregate_values.items():
                     feature_column = f"{prefix}{feature_name}_{statistic}"
