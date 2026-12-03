@@ -1,0 +1,13 @@
+comparison,diagnostic_class,first_recall,second_recall,difference_second_minus_first
+eeg vs eeg_eog_emg,control,0.5,0.5,0.0
+eeg vs eeg_eog_emg,nfle,0.95,0.95,0.0
+eeg vs eeg_eog_emg,rbd,0.8636363636363636,0.8636363636363636,0.0
+eeg vs eeg_eog_emg,plm,0.5,0.5,0.0
+eeg_eog_emg vs eeg_eog_emg_ecg,control,0.5,0.5833333333333334,0.08333333333333337
+eeg_eog_emg vs eeg_eog_emg_ecg,nfle,0.95,0.95,0.0
+eeg_eog_emg vs eeg_eog_emg_ecg,rbd,0.8636363636363636,0.8636363636363636,0.0
+eeg_eog_emg vs eeg_eog_emg_ecg,plm,0.5,0.7,0.19999999999999996
+eeg vs eeg_eog_emg_ecg,control,0.5,0.5833333333333334,0.08333333333333337
+eeg vs eeg_eog_emg_ecg,nfle,0.95,0.95,0.0
+eeg vs eeg_eog_emg_ecg,rbd,0.8636363636363636,0.8636363636363636,0.0
+eeg vs eeg_eog_emg_ecg,plm,0.5,0.7,0.19999999999999996

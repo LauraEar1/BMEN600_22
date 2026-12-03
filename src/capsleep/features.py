@@ -175,13 +175,35 @@ def channel_features(signal: np.ndarray, sfreq: float, modality: str) -> dict[st
 
 
 def summarize_windows(windows: list[dict[str, float]]) -> dict[str, float]:
+    summary, _ = summarize_windows_with_audit(windows)
+    return summary
+
+
+def summarize_windows_with_audit(
+    windows: list[dict[str, float]],
+) -> tuple[dict[str, float], dict[str, dict[str, int | float]]]:
     if not windows:
         raise ValueError("Cannot summarize an empty set of valid signal windows")
     names = windows[0].keys()
     matrix = np.asarray([[window[name] for name in names] for window in windows])
     output: dict[str, float] = {}
+    audit: dict[str, dict[str, int | float]] = {}
     for index, name in enumerate(names):
         values = matrix[:, index]
-        output[f"{name}_median"] = float(np.median(values))
-        output[f"{name}_iqr"] = float(np.percentile(values, 75) - np.percentile(values, 25))
-    return output
+        finite = values[np.isfinite(values)]
+        valid_count = int(finite.size)
+        valid_fraction = float(valid_count / len(values)) if len(values) else 0.0
+        audit[name] = {
+            "total_valid_window_count": int(len(values)),
+            "finite_window_count": valid_count,
+            "finite_window_fraction": valid_fraction,
+        }
+        if not valid_count:
+            output[f"{name}_median"] = float("nan")
+            output[f"{name}_iqr"] = float("nan")
+            continue
+        output[f"{name}_median"] = float(np.median(finite))
+        output[f"{name}_iqr"] = float(
+            np.percentile(finite, 75) - np.percentile(finite, 25)
+        )
+    return output, audit

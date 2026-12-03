@@ -251,3 +251,66 @@ This project was created in a collaborative work environment in order to fulfil 
 The original course notebook and `GitBasics.md` are retained as exploratory
 material. The maintained pipeline and scientific interpretation notebook are
 separate from that legacy analysis.
+
+## Final pipeline commands
+
+The final primary analysis uses the approved 84-record configuration and the
+saved corrected finite-only feature matrix. No EDF download or reprocessing is
+required for the supplementary analyses.
+
+```powershell
+py -3.13 -m pip install -r requirements.txt
+py -3.13 -m pip install -e .
+py -3.13 -m pytest
+py -3.13 scripts/run_final_pipeline_audit_phases_3_to_6.py
+py -3.13 scripts/run_repeated_cross_validation.py
+py -3.13 scripts/verify_fixed_partition_statistics.py
+py -3.13 scripts/generate_supplementary_figures.py
+```
+
+The corrected finite-only matrix is:
+
+```text
+results/features/physiology_primary_84_v2_corrected_finite_v1.csv.gz
+```
+
+The final audit outputs are written below:
+
+```text
+results/analysis/final_pipeline_audit_v1/
+results/analysis/final_pipeline_audit_v1/supplementary_figures/
+```
+
+Key supplementary outputs include repeated-CV assignments and predictions,
+repeat-level metrics and summaries, fixed-partition bootstrap and McNemar
+tables, missingness-only outputs, acquisition-only outputs, and class recall
+differences.
+
+The primary physiological, missingness-only, acquisition-only, and sensitivity
+analyses use the original 84-record cohort and fixed 500-tree Random Forest
+configuration unless a file explicitly labels an exploratory 300-tree
+acquisition reproduction. Imputation and categorical preprocessing are fitted
+only on each training fold.
+
+Runtime and storage:
+
+- The three-to-six audit run was approximately 14 minutes on the audited
+  environment.
+- Five repeated cross-validation partitions were approximately 10 minutes.
+- Fixed-partition bootstrap verification used 10,000 resamples.
+- Restored generated results require roughly 268 MiB.
+- Raw EDF transfer is not needed for checkpoint-based finalization and is
+  intentionally excluded from these commands.
+
+Known limitations:
+
+- Repeated cross-validation summaries are partition-sensitivity analyses, not
+  replacement primary results.
+- Bootstrap intervals from fixed out-of-fold predictions exclude retraining
+  uncertainty.
+- Missingness-only and acquisition-only performance are diagnostic controls,
+  not evidence that physiological classifiers rely on those shortcuts.
+- Repeated folds are overlapping and must not be treated as independent
+  significance observations.
+- The existing feature-availability sensitivity and independent rerun differ
+  for one all-modality prediction; both are preserved and documented.

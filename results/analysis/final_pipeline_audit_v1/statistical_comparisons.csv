@@ -1,0 +1,5 @@
+comparison,balanced_accuracy_difference_second_minus_first,macro_f1_difference_second_minus_first,first_to_second_correct,first_to_second_incorrect,exact_mcnemar_two_sided_p
+original_eeg vs original_eeg_eog_emg,0.0,0.0,0,0,1.0
+original_eeg_eog_emg vs original_eeg_eog_emg_ecg,0.07083333333333341,0.06039809863339274,3,0,0.25
+original_eeg vs original_eeg_eog_emg_ecg,0.07083333333333341,0.06039809863339274,3,0,0.25
+original_eeg_eog_emg_ecg vs corrected_eeg_eog_emg_ecg,0.0,0.0,0,0,1.0
